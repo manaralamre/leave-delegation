@@ -20,7 +20,7 @@
   <h2>{% t "my_delegations" %}</h2>
   {% if given %}
   <div class="scroll"><table>
-    <thead><tr><th>{% t "delegate" %}</th><th>{% t "start_date" %}</th><th>{% t "return_date" %}</th><th>{% t "status" %}</th></tr></thead>
+    <thead><tr><th>{% t "delegate" %}</th><th>{% t "start_date" %}</th><th>{% t "return_date" %}</th><th>{% t "status" %}</th><th>{% t "action" %}</th></tr></thead>
     <tbody>
     {% for row in given %}
     <tr>
@@ -28,6 +28,11 @@
       <td><bdi class="date">{{ row.item.start_date|date:"Y-m-d" }}</bdi></td>
       <td><bdi class="date">{{ row.item.return_date|date:"Y-m-d" }}</bdi></td>
       <td><span class="tag {{ row.status }}">{% t row.status %}</span></td>
+      <td>
+        {% if row.status != "ended" %}
+        <form method="post" action="{% url 'cancel_delegation' row.item.pk %}">{% csrf_token %}<button class="reject">{% t "cancel" %}</button></form>
+        {% endif %}
+      </td>
     </tr>
     {% endfor %}
     </tbody>

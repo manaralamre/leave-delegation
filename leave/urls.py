@@ -15,4 +15,5 @@ urlpatterns = [
     path("delegation/", views.delegation, name="delegation"),
     re_path(r"^language/(?P<lang>ar|en)/$", views.set_language, name="set_language"),
     path("test-date/", views.set_test_date, name="set_test_date"),
+    path("delegation/<int:pk>/cancel/", views.cancel_delegation, name="cancel_delegation"),
 ]

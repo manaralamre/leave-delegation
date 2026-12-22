@@ -61,5 +61,8 @@
   "err_overlap": "You already have a delegation in this period.",
   "forbidden_title": "Not allowed",
   "forbidden": "You do not have permission for this, or the request was already decided.",
-  "back": "Back to home"
+  "back": "Back to home",
+  "cancel": "Cancel",
+  "msg_cancelled": "Delegation cancelled."
+
 }

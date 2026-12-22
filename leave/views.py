@@ -14,7 +14,7 @@ from .context import get_lang
 from .forms import DelegationForm
 from .models import LeaveRequest
 from .translations import translate
-
+from django.shortcuts import get_object_or_404, redirect, render
 
 def notify(request, key):
     messages.success(request, translate(key, get_lang(request)))
@@ -117,3 +117,15 @@ def set_test_date(request):
 
 def forbidden(request, exception=None):
     return render(request, "leave/403.html", status=403)
+
+
+@login_required
+@require_POST
+def cancel_delegation(request, pk):
+    require_manager(request)
+    item = get_object_or_404(request.user.employee.delegations_given, pk=pk)
+    if item.status_on(services.get_today(request)) == "ended":
+        raise PermissionDenied
+    item.delete()
+    notify(request, "msg_cancelled")
+    return redirect("delegation")

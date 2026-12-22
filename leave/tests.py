@@ -116,3 +116,16 @@ class DelegationTests(TestCase):
 
     def test_both_languages_have_the_same_keys(self):
         self.assertEqual(TEXT["en"].keys(), TEXT["ar"].keys())
+
+    def test_manager_can_cancel_own_delegation_only(self):
+        item = Delegation.objects.get(manager=self.employee("sara"))
+        url = reverse("cancel_delegation", args=[item.pk])
+
+        self.login("huda")
+        self.assertEqual(self.client.post(url).status_code, 404)
+
+        self.login("sara")
+        self.assertRedirects(self.client.post(url), reverse("delegation"))
+
+        self.login("omar")
+        self.assertEqual(self.approve(self.khalid_request).status_code, 403)
