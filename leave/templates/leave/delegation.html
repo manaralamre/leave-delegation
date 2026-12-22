@@ -1,0 +1,37 @@
+{% extends "leave/base.html" %}{% load labels %}
+{% block content %}
+<h1>{% t "delegation" %}</h1>
+<section>
+  <h2>{% t "new_delegation" %}</h2>
+  <p class="help">{% t "delegation_help" %}</p>
+  <form method="post" class="fields" novalidate>
+    {% csrf_token %}
+    {% for field in form %}
+    <div class="field{% if field.errors %} bad{% endif %}">
+      <label for="{{ field.id_for_label }}">{% t field.name %}</label>
+      {{ field }}
+      {% for error in field.errors %}<p class="error" role="alert">{% t error %}</p>{% endfor %}
+    </div>
+    {% endfor %}
+    <button class="primary">{% t "save_delegation" %}</button>
+  </form>
+</section>
+<section>
+  <h2>{% t "my_delegations" %}</h2>
+  {% if given %}
+  <div class="scroll"><table>
+    <thead><tr><th>{% t "delegate" %}</th><th>{% t "start_date" %}</th><th>{% t "return_date" %}</th><th>{% t "status" %}</th></tr></thead>
+    <tbody>
+    {% for row in given %}
+    <tr>
+      <td>{% person row.item.delegate %}</td>
+      <td><bdi class="date">{{ row.item.start_date|date:"Y-m-d" }}</bdi></td>
+      <td><bdi class="date">{{ row.item.return_date|date:"Y-m-d" }}</bdi></td>
+      <td><span class="tag {{ row.status }}">{% t row.status %}</span></td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% else %}<p class="empty">{% t "no_delegations" %}</p>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "leave/base.html" %}{% load labels %}
+{% block content %}
+<h1>{% t "forbidden_title" %}</h1>
+<p>{% t "forbidden" %}</p>
+<p><a href="{% url 'home' %}">{% t "back" %}</a></p>
+{% endblock %}

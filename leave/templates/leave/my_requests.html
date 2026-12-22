@@ -1,0 +1,5 @@
+{% extends "leave/base.html" %}{% load labels %}
+{% block content %}
+<h1>{% t "my_requests" %}</h1>
+{% if requests %}{% include "leave/_history_table.html" %}{% else %}<p class="empty">{% t "no_pending" %}</p>{% endif %}
+{% endblock %}

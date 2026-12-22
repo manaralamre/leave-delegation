@@ -1,0 +1,52 @@
+/* start/end properties are used instead of left/right, so RTL works without a second file */
+:root { --ink:#1d2730; --muted:#5b6872; --line:#d9dfe3; --bg:#f5f7f8; --main:#14566b; --good:#1c6b41; --bad:#a32a2a; --warn:#8a5200; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--ink); background:var(--bg); font:16px/1.6 "Segoe UI",Tahoma,"Noto Sans Arabic","Noto Sans",Arial,sans-serif; }
+a { color:var(--main); }
+form { margin:0; }
+.topbar { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 2rem; padding:.75rem 1.5rem; background:#fff; border-block-end:1px solid var(--line); }
+.brand { font-weight:700; text-decoration:none; }
+nav { display:flex; gap:1.25rem; }
+nav a { color:var(--muted); text-decoration:none; padding-block:.25rem; }
+nav a[aria-current] { color:var(--ink); border-block-end:2px solid var(--main); }
+.account { display:flex; align-items:center; gap:1rem; margin-inline-start:auto; }
+.testbar { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem .75rem; padding:.5rem 1.5rem; font-size:.9rem; background:#e9eef0; }
+.testbar.on { background:#fdf0d5; }
+main { max-width:960px; margin:0 auto; padding:1.5rem; }
+h1 { font-size:1.6rem; margin:.5rem 0 1.25rem; }
+h2 { font-size:1.1rem; margin:0 0 .75rem; }
+section { background:#fff; border:1px solid var(--line); border-radius:8px; padding:1.25rem; margin-block-end:1.25rem; }
+.scroll { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; }
+th,td { text-align:start; padding:.6rem .5rem; border-block-end:1px solid var(--line); white-space:nowrap; }
+tbody tr:last-child td { border-block-end:0; }
+th { font-size:.875rem; font-weight:600; color:var(--muted); }
+.date { font-variant-numeric:tabular-nums; }
+.actions { display:flex; gap:.5rem; }
+button,input,select { font:inherit; border-radius:6px; }
+button { cursor:pointer; padding:.3rem .9rem; border:1px solid var(--line); background:#fff; color:var(--ink); }
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible { outline:2px solid var(--main); outline-offset:2px; }
+.primary { background:var(--main); border-color:var(--main); color:#fff; padding:.5rem 1.25rem; }
+.approve { background:var(--good); border-color:var(--good); color:#fff; }
+.reject { border-color:var(--bad); color:var(--bad); }
+.link { border:0; background:none; padding:0; color:var(--main); text-decoration:underline; }
+input,select { padding:.4rem .6rem; border:1px solid #9aa7af; background:#fff; color:var(--ink); }
+.fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem; align-items:start; }
+.fields .primary { grid-column:1/-1; justify-self:start; }
+.field label { display:block; font-weight:600; margin-block-end:.25rem; }
+.field input,.field select { width:100%; min-height:2.6rem; }
+.bad input,.bad select { border-color:var(--bad); }
+.error { color:var(--bad); margin:.25rem 0 0; }
+.help,.empty { color:var(--muted); }
+.empty { margin:0; }
+.acting { margin:0 0 .5rem; color:var(--warn); font-weight:600; }
+.acting:not(:first-of-type) { margin-block-start:1.25rem; }
+.notice { background:#e4f2ea; color:var(--good); padding:.6rem 1rem; border-radius:6px; margin:0 0 1rem; }
+.tag { font-weight:600; }
+.tag.active,.tag.approved { color:var(--good); }
+.tag.pending,.tag.upcoming { color:var(--warn); }
+.tag.rejected { color:var(--bad); }
+.tag.ended { color:var(--muted); }
+.login { max-width:360px; margin:2rem auto; }
+.login .field { margin-block-end:1rem; }
+.login .help { margin-block-start:1.5rem; }

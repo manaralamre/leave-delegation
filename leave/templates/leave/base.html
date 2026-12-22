@@ -1,0 +1,50 @@
+{% load static labels %}<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{{ direction }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% t "app_name" %}</title>
+  <link rel="stylesheet" href="{% static 'leave/style.css' %}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{% url 'home' %}">{% t "app_name" %}</a>
+  {% if me %}
+  <nav>
+    {% if me.is_manager %}
+    <a href="{% url 'approvals' %}" {% if request.resolver_match.url_name == "approvals" %}aria-current="page"{% endif %}>{% t "approvals" %}</a>
+    <a href="{% url 'delegation' %}" {% if request.resolver_match.url_name == "delegation" %}aria-current="page"{% endif %}>{% t "delegation" %}</a>
+    {% endif %}
+    <a href="{% url 'my_requests' %}" {% if request.resolver_match.url_name == "my_requests" %}aria-current="page"{% endif %}>{% t "my_requests" %}</a>
+  </nav>
+  {% endif %}
+  <div class="account">
+    {% if me %}<span>{% person me %}</span>{% endif %}
+    {% if lang == "ar" %}
+    <form method="post" action="{% url 'set_language' 'en' %}">{% csrf_token %}<button class="link" lang="en">English</button></form>
+    {% else %}
+    <form method="post" action="{% url 'set_language' 'ar' %}">{% csrf_token %}<button class="link" lang="ar">العربية</button></form>
+    {% endif %}
+    {% if me %}
+    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="link">{% t "logout" %}</button></form>
+    {% endif %}
+  </div>
+</header>
+
+{% if demo_mode and me %}
+<form class="testbar{% if test_date_on %} on{% endif %}" method="post" action="{% url 'set_test_date' %}">
+  {% csrf_token %}
+  <label for="test_date">{% t "test_date" %}</label>
+  <input type="date" id="test_date" name="test_date" value="{{ today|date:'Y-m-d' }}">
+  <button>{% t "apply" %}</button>
+  {% if test_date_on %}<button name="reset" value="1">{% t "use_real_date" %}</button>{% endif %}
+  <span>{% if test_date_on %}{% t "test_date_on" %}{% else %}{% t "test_date_off" %}{% endif %}</span>
+</form>
+{% endif %}
+
+<main>
+  {% for message in messages %}<p class="notice" role="status">{{ message }}</p>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

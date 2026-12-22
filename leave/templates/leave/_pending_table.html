@@ -1,0 +1,22 @@
+{% load labels %}
+{% if requests %}
+<div class="scroll"><table>
+  <thead><tr>
+    <th>{% t "employee" %}</th><th>{% t "leave_type" %}</th><th>{% t "from" %}</th><th>{% t "to" %}</th><th>{% t "action" %}</th>
+  </tr></thead>
+  <tbody>
+  {% for r in requests %}
+  <tr>
+    <td><strong>{% person r.employee %}</strong></td>
+    <td>{% t r.leave_type %}</td>
+    <td><bdi class="date">{{ r.start_date|date:"Y-m-d" }}</bdi></td>
+    <td><bdi class="date">{{ r.end_date|date:"Y-m-d" }}</bdi></td>
+    <td class="actions">
+      <form method="post" action="{% url 'decide' r.pk 'approve' %}">{% csrf_token %}<button class="approve">{% t "approve" %}</button></form>
+      <form method="post" action="{% url 'decide' r.pk 'reject' %}">{% csrf_token %}<button class="reject">{% t "reject" %}</button></form>
+    </td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% else %}<p class="empty">{% t "no_pending" %}</p>{% endif %}

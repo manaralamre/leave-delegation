@@ -1,0 +1,22 @@
+{% extends "leave/base.html" %}{% load labels %}
+{% block content %}
+<h1>{% t "approvals" %}</h1>
+<section>
+  <h2>{% t "my_team" %}</h2>
+  {% include "leave/_pending_table.html" with requests=team %}
+</section>
+<section>
+  <h2>{% t "delegated_to_me" %}</h2>
+  {% for group in delegated %}
+    {% person group.delegation.manager as manager_name %}
+    <p class="acting">{% t "delegated_until" name=manager_name date=group.delegation.last_day %}</p>
+    {% include "leave/_pending_table.html" with requests=group.requests %}
+  {% empty %}<p class="empty">{% t "no_active_delegation" %}</p>{% endfor %}
+</section>
+{% if decided %}
+<section>
+  <h2>{% t "recent_decisions" %}</h2>
+  {% include "leave/_history_table.html" with requests=decided %}
+</section>
+{% endif %}
+{% endblock %}

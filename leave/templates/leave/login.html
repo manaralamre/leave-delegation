@@ -1,0 +1,22 @@
+{% extends "leave/base.html" %}{% load labels %}
+{% block content %}
+<div class="login">
+  <h1>{% t "login" %}</h1>
+  {% if form.errors %}<p class="error" role="alert">{% t "login_error" %}</p>{% endif %}
+  <form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <div class="field"><label for="id_username">{% t "username" %}</label><input id="id_username" name="username" dir="ltr" autocomplete="username" required autofocus></div>
+    <div class="field"><label for="id_password">{% t "password" %}</label><input id="id_password" name="password" type="password" dir="ltr" autocomplete="current-password" required></div>
+    <button class="primary">{% t "login" %}</button>
+  </form>
+  {% if demo_mode %}
+  <div class="help">
+    <strong>{% t "demo_accounts" %}</strong><br>
+    <bdi>sara, omar, huda (Manager)</bdi><br>
+    <bdi>khalid, noura, fahad, reem (Employee)</bdi><br>
+    {% t "demo_password" %} <bdi>demo1234</bdi>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

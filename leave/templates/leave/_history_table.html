@@ -1,0 +1,18 @@
+{% load labels %}
+<div class="scroll"><table>
+  <thead><tr>
+    <th>{% t "employee" %}</th><th>{% t "leave_type" %}</th><th>{% t "from" %}</th><th>{% t "to" %}</th><th>{% t "status" %}</th><th>{% t "decided_by" %}</th>
+  </tr></thead>
+  <tbody>
+  {% for r in requests %}
+  <tr>
+    <td>{% person r.employee %}</td>
+    <td>{% t r.leave_type %}</td>
+    <td><bdi class="date">{{ r.start_date|date:"Y-m-d" }}</bdi></td>
+    <td><bdi class="date">{{ r.end_date|date:"Y-m-d" }}</bdi></td>
+    <td><span class="tag {{ r.status }}">{% t r.status %}</span></td>
+    <td>{% if r.decided_by %}{% person r.decided_by %}{% if r.decided_by_delegate %} ({% t "as_delegate" %}){% endif %}{% else %}—{% endif %}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
