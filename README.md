@@ -54,6 +54,7 @@ Run `python manage.py seed` again to reset the data.
 - Nobody can approve their own leave, even as a delegate.
 - Delegations do not chain: a delegate cannot pass on requests delegated to them.
 - The manager can still approve while the delegation is active.
+- A manager can cancel their own delegation unless it has already ended.
 
 ## Structure
 
@@ -68,4 +69,4 @@ Run `python manage.py seed` again to reset the data.
 
 ## Not included
 
-A screen to submit leave requests, cancelling a delegation, and email notifications.
+A screen to submit leave requests, and email notifications.
